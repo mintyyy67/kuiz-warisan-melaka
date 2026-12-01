@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kuiz Interaktif: Kebaya dan Busana Warisan Melaka</title>
+  <style>
+    :root {
+      --bg-cream: #FAF6F0;
+      --card-bg: #FFFFFF;
+      --burgundy: #6B2D2D;
+      --burgundy-dark: #522020;
+      --soft-pink: #F2D7D9;
+      --pink-accent: #D88C9A;
+      --mint-light: #E3F3EC;
+      --mint-accent: #7CC4A8;
+      --mint-dark: #256B52;
+      --wrong-light: #FCEAEA;
+      --wrong-accent: #C95B63;
+      --wrong-dark: #8E242C;
+      --gold-accent: #C59B5F;
+      --text-main: #2B1818;
+      --text-muted: #5F4646;
+      --border-soft: #EADFD7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-cream);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke-width='1'%3E%3Cpath d='M32 6 L40 24 L58 32 L40 40 L32 58 L24 40 L6 32 L24 24 Z' stroke='%23D88C9A' stroke-opacity='0.14'/%3E%3Ccircle cx='32' cy='32' r='6' stroke='%237CC4A8' stroke-opacity='0.18'/%3E%3Ccircle cx='0' cy='0' r='10' stroke='%23C59B5F' stroke-opacity='0.12'/%3E%3Ccircle cx='64' cy='0' r='10' stroke='%23C59B5F' stroke-opacity='0.12'/%3E%3Ccircle cx='0' cy='64' r='10' stroke='%23C59B5F' stroke-opacity='0.12'/%3E%3Ccircle cx='64' cy='64' r='10' stroke='%23C59B5F' stroke-opacity='0.12'/%3E%3C/g%3E%3C/svg%3E");
+      min-height: 100dvh;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 22px;
+      border: 2px solid var(--soft-pink);
+      box-shadow: 0 12px 32px rgba(107, 45, 45, 0.12);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .peranakan-banner {
+      background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+      color: #FAF6F0;
+      padding: 14px 18px 12px;
+      position: relative;
+      text-align: center;
+      border-bottom: 4px solid var(--gold-accent);
+    }
+
+    .kerawang-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .banner-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--soft-pink);
+    }
+
+    .card-body {
+      padding: 22px 18px 24px;
+    }
+
+    .view {
+      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Start Screen */
+    .emblem-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow-pill {
+      display: inline-block;
+      background-color: var(--soft-pink);
+      color: var(--burgundy);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--pink-accent);
+      margin-bottom: 14px;
+    }
+
+    .start-wrap {
+      text-align: center;
+    }
+
+    h1.main-title {
+      font-size: 1.55rem;
+      line-height: 1.3;
+      color: var(--burgundy);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .welcome-desc {
+      font-size: 1.03rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .tile-highlights {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .tile-chip {
+      background-color: var(--mint-light);
+      color: var(--mint-dark);
+      border: 1px solid var(--mint-accent);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .tile-chip.pink {
+      background-color: #FDF2F4;
+      color: var(--burgundy);
+      border-color: var(--pink-accent);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      width: 100%;
+      min-height: 56px;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(180deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+      color: #FFFFFF;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 6px 16px rgba(107, 45, 45, 0.24);
+      transition: transform 0.12s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 8px 20px rgba(107, 45, 45, 0.3);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary:focus-visible,
+    .option-btn:focus-visible {
+      outline: 3px solid var(--gold-accent);
+      outline-offset: 2px;
+    }
+
+    /* Quiz Screen */
+    .progress-header {
+      margin-bottom: 18px;
+    }
+
+    .progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .progress-label {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--burgundy);
+    }
+
+    .progress-pct {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--mint-dark);
+      background: var(--mint-light);
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--mint-accent);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--soft-pink);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, var(--burgundy) 0%, var(--pink-accent) 60%, var(--mint-accent) 100%);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .question-box {
+      background-color: #FCF9F4;
+      border: 1.5px solid var(--border-soft);
+      border-left: 5px solid var(--burgundy);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .question-text {
+      font-size: 1.16rem;
+      line-height: 1.52;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 58px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 2px solid var(--border-soft);
+      background-color: #FFFFFF;
+      color: var(--text-main);
+      font-size: 1.02rem;
+      line-height: 1.45;
+      font-weight: 600;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--pink-accent);
+      background-color: #FFF9FA;
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: var(--soft-pink);
+      color: var(--burgundy);
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .option-label {
+      flex: 1;
+    }
+
+    .option-btn.is-correct {
+      background-color: var(--mint-light);
+      border-color: var(--mint-accent);
+      color: var(--mint-dark);
+    }
+
+    .option-btn.is-correct .option-letter {
+      background-color: var(--mint-dark);
+      color: #FFFFFF;
+    }
+
+    .option-btn.is-wrong {
+      background-color: var(--wrong-light);
+      border-color: var(--wrong-accent);
+      color: var(--wrong-dark);
+    }
+
+    .option-btn.is-wrong .option-letter {
+      background-color: var(--wrong-dark);
+      color: #FFFFFF;
+    }
+
+    .option-btn.is-dimmed {
+      opacity: 0.72;
+    }
+
+    /* Feedback Card */
+    .feedback-card {
+      display: none;
+      border-radius: 14px;
+      padding: 15px 16px;
+      margin-bottom: 16px;
+      border: 2px solid transparent;
+      animation: fadeIn 0.22s ease-out;
+    }
+
+    .feedback-card.visible {
+      display: block;
+    }
+
+    .feedback-card.correct {
+      background-color: var(--mint-light);
+      border-color: var(--mint-accent);
+      color: var(--mint-dark);
+    }
+
+    .feedback-card.wrong {
+      background-color: var(--wrong-light);
+      border-color: var(--wrong-accent);
+      color: var(--wrong-dark);
+    }
+
+    .feedback-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .feedback-status {
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .feedback-answer-tag {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.78);
+    }
+
+    .feedback-explanation {
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+
+    .next-wrap {
+      display: none;
+    }
+
+    .next-wrap.visible {
+      display: block;
+      animation: fadeIn 0.22s ease-out;
+    }
+
+    /* Result Screen */
+    .result-wrap {
+      text-align: center;
+    }
+
+    .result-heading {
+      font-size: 1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .score-circle {
+      width: 138px;
+      height: 138px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--mint-light) 0%, #FFFFFF 55%, var(--soft-pink) 100%);
+      border: 4px solid var(--burgundy);
+      box-shadow: 0 0 0 5px var(--soft-pink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-value {
+      font-size: 2.35rem;
+      font-weight: 900;
+      color: var(--burgundy);
+      line-height: 1.1;
+    }
+
+    .score-sub {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--mint-dark);
+      margin-top: 2px;
+    }
+
+    .result-message {
+      font-size: 1.03rem;
+      color: var(--text-main);
+      font-weight: 600;
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+
+    .slogan-plaque {
+      background: linear-gradient(180deg, #FFFBF6 0%, #FBF1F2 100%);
+      border: 2px solid var(--gold-accent);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 22px;
+      position: relative;
+    }
+
+    .slogan-ornament {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    .slogan-text {
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.5;
+      color: var(--burgundy);
+      letter-spacing: 0.03em;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+      padding: 0 8px;
+    }
+
+    @media (min-width: 480px) {
+      .card-body {
+        padding: 26px 24px 28px;
+      }
+
+      h1.main-title {
+        font-size: 1.7rem;
+      }
+
+      .question-text {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <section class="card" aria-live="polite">
+      <header class="peranakan-banner">
+        <div class="kerawang-strip" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <path d="M16 2L19.8 12.2L30 16L19.8 19.8L16 30L12.2 19.8L2 16L12.2 12.2L16 2Z" fill="#F2D7D9" stroke="#C59B5F" stroke-width="1.5"/>
+            <circle cx="16" cy="16" r="4" fill="#7CC4A8"/>
+          </svg>
+          <span class="banner-tag">Warisan Budaya Melaka</span>
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <path d="M16 2L19.8 12.2L30 16L19.8 19.8L16 30L12.2 19.8L2 16L12.2 12.2L16 2Z" fill="#F2D7D9" stroke="#C59B5F" stroke-width="1.5"/>
+            <circle cx="16" cy="16" r="4" fill="#7CC4A8"/>
+          </svg>
+        </div>
+      </header>
+
+      <div class="card-body">
+        <!-- Start Screen -->
+        <section id="start-screen" class="view active start-wrap">
+          <div class="emblem-wrap" aria-hidden="true">
+            <svg width="68" height="68" viewBox="0 0 80 80" fill="none">
+              <rect x="10" y="10" width="60" height="60" rx="14" transform="rotate(45 40 40)" fill="#F2D7D9" stroke="#6B2D2D" stroke-width="2.5"/>
+              <rect x="17" y="17" width="46" height="46" rx="10" fill="#E3F3EC" stroke="#7CC4A8" stroke-width="2"/>
+              <path d="M40 18C44 29 51 36 62 40C51 44 44 51 40 62C36 51 29 44 18 40C29 36 36 29 40 18Z" fill="#6B2D2D"/>
+              <circle cx="40" cy="40" r="6" fill="#C59B5F"/>
+            </svg>
+          </div>
+          <div class="eyebrow-pill">GALLERY WALK • WARISAN MELAKA</div>
+          <h1 class="main-title">Kuiz Interaktif: Kebaya dan Busana Warisan Melaka</h1>
+          <p class="welcome-desc">
+            Uji kefahaman anda tentang keunikan, nilai etika, dan kelestarian busana warisan Melaka melalui 5 soalan interaktif.
+          </p>
+          <div class="tile-highlights">
+            <span class="tile-chip">5 Soalan Ringkas</span>
+            <span class="tile-chip pink">Penjelasan Serta-Merta</span>
+          </div>
+          <button id="start-btn" type="button" class="btn-primary">Mula Kuiz</button>
+        </section>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="view">
+          <div class="progress-header">
+            <div class="progress-top">
+              <span id="progress-label" class="progress-label">Soalan 1 / 5</span>
+              <span id="progress-pct" class="progress-pct">20%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" id="progress-bar-role">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="question-box">
+            <p id="question-text" class="question-text"></p>
+          </div>
+
+          <div id="options-list" class="options-list"></div>
+
+          <div id="feedback-card" class="feedback-card" role="status">
+            <div class="feedback-header">
+              <span id="feedback-status" class="feedback-status"></span>
+              <span id="feedback-answer-tag" class="feedback-answer-tag"></span>
+            </div>
+            <p id="feedback-explanation" class="feedback-explanation"></p>
+          </div>
+
+          <div id="next-wrap" class="next-wrap">
+            <button id="next-btn" type="button" class="btn-primary">Seterusnya</button>
+          </div>
+        </section>
+
+        <!-- Result Screen -->
+        <section id="result-screen" class="view result-wrap">
+          <p class="result-heading">Skor Akhir Anda</p>
+          <div class="score-circle">
+            <span id="score-value" class="score-value">0 / 5</span>
+            <span class="score-sub">Markah Penuh: 5</span>
+          </div>
+          <p id="result-message" class="result-message"></p>
+
+          <div class="slogan-plaque">
+            <div class="slogan-ornament" aria-hidden="true">
+              <svg width="42" height="22" viewBox="0 0 42 22" fill="none">
+                <path d="M3 11C9 4 15 4 21 11C27 18 33 18 39 11" stroke="#7CC4A8" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="21" cy="11" r="4" fill="#6B2D2D"/>
+                <circle cx="9" cy="11" r="2.5" fill="#D88C9A"/>
+                <circle cx="33" cy="11" r="2.5" fill="#D88C9A"/>
+              </svg>
+            </div>
+            <p class="slogan-text">
+              "PAKAI DENGAN BANGGA, FAHAMI SEJARAHNYA, SOKONG WARISAN SEJATI."
+            </p>
+          </div>
+
+          <button id="restart-btn" type="button" class="btn-primary">Main Semula</button>
+        </section>
+      </div>
+    </section>
+
+    <p class="footer-note">Gallery Walk • Kebaya dan Busana Warisan Melaka</p>
+  </main>
+
+  <script>
+    (function () {
+      const LETTERS = ['A', 'B', 'C', 'D'];
+
+      const QUESTIONS = [
+        {
+          question: 'Selain Kebaya Nyonya dan Baju Kurung Melaka, komuniti manakah yang turut mewarisi tradisi busana warisan di Melaka menurut Jabatan Warisan Negara (2023)?',
+          options: [
+            'Komuniti Kadazan dan Dusun',
+            'Komuniti Chetti dan Kristang',
+            'Komuniti Baba dan Orang Asli',
+            'Komuniti Siam dan Bugis'
+          ],
+          correct: 1,
+          explanation: 'Melaka mewarisi kepelbagaian busana silang budaya termasuk Kebaya Nyonya, Baju Kurung Melaka, serta busana komuniti Chetti dan Kristang.'
+        },
+        {
+          question: 'Mengapakah Nilai A (Penghormatan Warisan) diletakkan lebih utama berbanding Nilai B (Keuntungan Komersial) dalam poster ini?',
+          options: [
+            'Kerana pakaian tradisional lebih murah untuk dihasilkan secara besar-besaran',
+            'Kerana pelancong hanya berminat dengan pakaian moden yang diubah suai',
+            'Kerana keaslian budaya, sejarah dan identiti perlu dipelihara agar tidak terhakis oleh trend fesyen semata-mata',
+            'Kerana kedai sewaan tidak dibenarkan mengambil keuntungan'
+          ],
+          correct: 2,
+          explanation: 'Nilai A menekankan pengekalan reka bentuk tradisional, menghargai sulaman kerawang, serta menghormati sejarah dan keaslian pakaian berbanding keuntungan semata-mata.'
+        },
+        {
+          question: 'Apakah risiko utama sekiranya tukang sulam kerawang dan pembuat kasut manik tempatan tidak disokong?',
+          options: [
+            'Harga sewaan busana di Jonker Street akan menjadi percuma',
+            'Busana warisan berisiko merosot menjadi sekadar "kostum kilang tanpa jiwa"',
+            'Pelancong akan berhenti melawat Banda Hilir',
+            'Semua kedai sewaan akan bertukar menjual makanan tradisional'
+          ],
+          correct: 1,
+          explanation: 'Kelestarian kraf hidup bergantung kepada sokongan terhadap penggiat seni tempatan; tanpanya, busana warisan akan kehilangan nilai seni dan menjadi kostum kilang tanpa jiwa.'
+        },
+        {
+          question: 'Apakah cadangan tindakan khusus untuk "Pengusaha" kedai sewaan busana bagi memelihara warisan ini?',
+          options: [
+            'Menurunkan harga sewaan serendah mungkin tanpa penerangan',
+            'Menggantikan sulaman kerawang dengan cetakan digital',
+            'Menyertakan "Kad Panduan Warisan" (fizikal & kod QR) mengenai asal-usul busana pada setiap set sewaan',
+            'Melarang pelancong mengambil gambar di kawasan warisan'
+          ],
+          correct: 2,
+          explanation: 'Pengusaha disarankan menyertakan Kad Panduan Warisan (fizikal dan QR) serta mengutamakan tukang sulam tempatan sebagai pembekal dalam konsep "Pelancongan Bercerita".'
+        },
+        {
+          question: 'Bagaimanakah pemakaian busana warisan secara sopan berkait dengan prinsip Rukun Negara?',
+          options: [
+            'Kepercayaan kepada Tuhan',
+            'Kesetiaan kepada Raja dan Negara',
+            'Kedaulatan Undang-undang',
+            'Kesopanan dan Kesusilaan'
+          ],
+          correct: 3,
+          explanation: 'Prinsip Kesopanan dan Kesusilaan menekankan adab berpakaian dengan sopan serta tidak menjadikan budaya sebagai bahan jenaka atau eksploitasi.'
+        }
+      ];
+
+      let currentQuestion = 0;
+      let score = 0;
+      let answered = false;
+
+      const startScreen = document.getElementById('start-screen');
+      const quizScreen = document.getElementById('quiz-screen');
+      const resultScreen = document.getElementById('result-screen');
+
+      const startBtn = document.getElementById('start-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const restartBtn = document.getElementById('restart-btn');
+
+      const progressLabel = document.getElementById('progress-label');
+      const progressPct = document.getElementById('progress-pct');
+      const progressFill = document.getElementById('progress-fill');
+      const progressBarRole = document.getElementById('progress-bar-role');
+
+      const questionText = document.getElementById('question-text');
+      const optionsList = document.getElementById('options-list');
+
+      const feedbackCard = document.getElementById('feedback-card');
+      const feedbackStatus = document.getElementById('feedback-status');
+      const feedbackAnswerTag = document.getElementById('feedback-answer-tag');
+      const feedbackExplanation = document.getElementById('feedback-explanation');
+      const nextWrap = document.getElementById('next-wrap');
+
+      const scoreValue = document.getElementById('score-value');
+      const resultMessage = document.getElementById('result-message');
+
+      function showView(targetView) {
+        [startScreen, quizScreen, resultScreen].forEach(function (view) {
+          view.classList.remove('active');
+        });
+        targetView.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderQuestion() {
+        const q = QUESTIONS[currentQuestion];
+        const step = currentQuestion + 1;
+        const pct = Math.round((step / QUESTIONS.length) * 100);
+
+        answered = false;
+        progressLabel.textContent = 'Soalan ' + step + ' / ' + QUESTIONS.length;
+        progressPct.textContent = pct + '%';
+        progressFill.style.width = pct + '%';
+        progressBarRole.setAttribute('aria-valuenow', String(step));
+
+        questionText.textContent = q.question;
+        optionsList.innerHTML = '';
+
+        feedbackCard.className = 'feedback-card';
+        feedbackStatus.textContent = '';
+        feedbackAnswerTag.textContent = '';
+        feedbackExplanation.textContent = '';
+        nextWrap.classList.remove('visible');
+
+        nextBtn.textContent = 'Seterusnya';
+
+        q.options.forEach(function (optionText, index) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn';
+          btn.setAttribute('data-index', String(index));
+
+          const letterSpan = document.createElement('span');
+          letterSpan.className = 'option-letter';
+          letterSpan.textContent = LETTERS[index];
+
+          const labelSpan = document.createElement('span');
+          labelSpan.className = 'option-label';
+          labelSpan.textContent = optionText;
+
+          btn.appendChild(letterSpan);
+          btn.appendChild(labelSpan);
+          btn.addEventListener('click', function () {
+            handleAnswer(index);
+          });
+
+          optionsList.appendChild(btn);
+        });
+      }
+
+      function handleAnswer(chosenIndex) {
+        if (answered) {
+          return;
+        }
+        answered = true;
+
+        const q = QUESTIONS[currentQuestion];
+        const isCorrect = chosenIndex === q.correct;
+        if (isCorrect) {
+          score += 1;
+        }
+
+        const buttons = optionsList.querySelectorAll('.option-btn');
+        buttons.forEach(function (btn, idx) {
+          btn.disabled = true;
+          if (idx === q.correct) {
+            btn.classList.add('is-correct');
+          } else if (idx === chosenIndex && !isCorrect) {
+            btn.classList.add('is-wrong');
+          } else {
+            btn.classList.add('is-dimmed');
+          }
+        });
+
+        feedbackCard.className = 'feedback-card visible ' + (isCorrect ? 'correct' : 'wrong');
+        feedbackStatus.textContent = isCorrect ? 'Betul!' : 'Kurang Tepat';
+        feedbackAnswerTag.textContent = 'Jawapan Betul: ' + LETTERS[q.correct];
+
+        feedbackExplanation.innerHTML = '';
+        const strongLabel = document.createElement('strong');
+        strongLabel.textContent = 'Penjelasan: ';
+        feedbackExplanation.appendChild(strongLabel);
+        feedbackExplanation.appendChild(document.createTextNode(q.explanation));
+
+        nextWrap.classList.add('visible');
+        nextWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function showResults() {
+        scoreValue.textContent = score + ' / ' + QUESTIONS.length;
+
+        if (score === QUESTIONS.length) {
+          resultMessage.textContent = 'Tahniah! Kefahaman anda terhadap warisan busana Melaka amat cemerlang.';
+        } else if (score >= 3) {
+          resultMessage.textContent = 'Syabas! Anda memahami nilai budaya dan kepentingan memelihara kraf warisan kita.';
+        } else {
+          resultMessage.textContent = 'Terima kasih kerana mencuba! Terokai poster pameran kami untuk mengenali sejarah busana Melaka dengan lebih mendalam.';
+        }
+
+        showView(resultScreen);
+      }
+
+      function startQuiz() {
+        currentQuestion = 0;
+        score = 0;
+        renderQuestion();
+        showView(quizScreen);
+      }
+
+      startBtn.addEventListener('click', startQuiz);
+
+      nextBtn.addEventListener('click', function () {
+        if (currentQuestion < QUESTIONS.length - 1) {
+          currentQuestion += 1;
+          renderQuestion();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          showResults();
+        }
+      });
+
+      restartBtn.addEventListener('click', startQuiz);
+    })();
+  </script>
+</body>
+</html>
